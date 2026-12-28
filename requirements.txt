@@ -1,0 +1,12 @@
+fastapi[standard]
+pydantic-settings
+
+
+sqlalchemy 
+alembic
+psycopg[binary]
+
+pyjwt
+pwdlib[argon2]
+
+uvicorn[standard]

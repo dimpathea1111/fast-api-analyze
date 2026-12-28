@@ -1,0 +1,54 @@
+
+
+
+# services:
+#   db_postgres:
+#     container_name: db_postgrest_ite
+#     image: postgrest:latest 
+#     environment:
+#       - POSTGRES_USERNAME=ite_username
+#       - POSTGRES_PASSWORD=qwerqwer123
+#       - POSTGRES_DATABASE= analyze_db
+#     ports:
+#       -5412 : 5432
+#     volumes:
+#       - postgres_data: /etc/lib/postgres
+#   volumes:
+#     -postgres_data: 
+
+
+# services:
+#   db_postgres:
+#     container_name: db_postgres_ite
+#     image: postgres:latest
+#     environment:
+#       POSTGRES_USER: ite_username
+#       POSTGRES_PASSWORD: qwerqwer123
+#       POSTGRES_DB: analyze_db
+#     ports:
+#       - "5412:5432"
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+
+# volumes:
+#   postgres_data:
+
+
+
+services:
+  db_postgres:
+    container_name: db_postgres_ite
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ite_username
+      POSTGRES_PASSWORD: qwerqwer123
+      POSTGRES_DB: analyze_db
+    ports:
+      - "5412:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
+
